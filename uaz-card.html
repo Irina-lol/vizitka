@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визитка УАЗ Комби</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .business-card {
+      display: flex;
+      flex-direction: row;
+      max-width: 900px;
+      width: 100%;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .business-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .left-section {
+      flex: 1;
+      background-color: #f8f8f8;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .car-image {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .buttons-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+
+    .phone-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .telegram-btn {
+      background-color: #0088cc;
+      color: white;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .phone-btn:hover {
+      background-color: #3d8b40;
+    }
+
+    .telegram-btn:hover {
+      background-color: #0077b3;
+    }
+
+    .right-section {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+    }
+
+    .car-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .car-description {
+      font-size: 20px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    .price-info {
+      font-size: 18px;
+      color: #777;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .highlight {
+      color: #4CAF50;
+      font-weight: 600;
+    }
+
+    .features {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .features-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .features-list {
+      list-style-type: none;
+      color: #666;
+    }
+
+    .features-list li {
+      margin-bottom: 8px;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .features-list li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    @media (max-width: 768px) {
+      .business-card {
+        flex-direction: column;
+        max-width: 500px;
+      }
+
+      .left-section,
+      .right-section {
+        padding: 25px;
+      }
+
+      .car-name {
+        font-size: 28px;
+      }
+
+      .car-description {
+        font-size: 18px;
+      }
+
+      .price-info {
+        font-size: 16px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animated {
+      animation: fadeIn 0.8s ease-out;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="business-card animated">
+    <div class="left-section">
+      <img
+        src="https://images.unsplash.com/photo-1632837191849-b40c00e25eb1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+        alt="УАЗ Комби 6 мест" class="car-image" id="yaz-image">
+
+      <div class="buttons-container">
+        <button class="contact-btn phone-btn" id="phone-btn">
+          <i class="fas fa-phone-alt"></i> Позвонить
+        </button>
+        <button class="contact-btn telegram-btn" id="telegram-btn">
+          <i class="fab fa-telegram-plane"></i> Telegram
+        </button>
+      </div>
+    </div>
+
+    <div class="right-section">
+      <h1 class="car-name">Предлогаю услуги УАЗ Комби 6 мест</h1>
+      <p class="car-description">Специальный грузопассажирский полноприводный автомобиль</p>
+
+      <div class="features">
+        <ul class="features-list">
+          <li>Аренда авто с водителем</li>
+          <li>Вместимость до 6 пассажиров</li>
+          <li>Большой грузовой отсек</li>
+          <li>Полный привод для бездорожья</li>
+          <li>Есть прицепное устройство</li>
+          <li>600 руб/час + ГСМ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="contact-modal"
+    style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+    <div
+      style="background-color: white; margin: 15% auto; padding: 30px; border-radius: 10px; width: 90%; max-width: 500px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: relative;">
+      <span class="close-modal"
+        style="position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; color: #888;">&times;</span>
+      <h2 id="modal-title" style="color: #333; margin-bottom: 20px;">Контактная информация</h2>
+      <p id="modal-content" style="color: #555; font-size: 18px; line-height: 1.6;">Здесь будет контактная информация
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const phoneBtn = document.getElementById('phone-btn');
+    const telegramBtn = document.getElementById('telegram-btn');
+    const contactModal = document.getElementById('contact-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const closeModal = document.querySelector('.close-modal');
+    const yazImage = document.getElementById('yaz-image');
+
+    const phoneNumber = "+7 (950) 270-03-15";
+    const telegramUsername = "@drugalik1";
+
+    phoneBtn.addEventListener('click', function () {
+      modalTitle.textContent = "Телефон для связи";
+      modalContent.innerHTML = `Позвоните по номеру: <strong style="color: #4CAF50; font-size: 20px;">${phoneNumber}</strong><br><br>Доступен для звонков WhatsApp и Max.`;
+      contactModal.style.display = "block";
+    });
+
+    telegramBtn.addEventListener('click', function () {
+      modalTitle.textContent = "Telegram";
+      modalContent.innerHTML = `Свяжитесь через Telegram: <strong style="color: #0088cc;">${telegramUsername}</strong><br><br>Отвечаю в течение 15 минут.`;
+      contactModal.style.display = "block";
+    });
+
+    closeModal.addEventListener('click', function () {
+      contactModal.style.display = "none";
+    });
+
+    window.addEventListener('click', function (event) {
+      if (event.target === contactModal) {
+        contactModal.style.display = "none";
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      const localImage = new Image();
+      localImage.src = 'yaz.jpg';
+
+      localImage.onload = function () {
+        yazImage.src = 'yaz.jpg';
+      };
+
+      localImage.onerror = function () {
+        console.log('Локальное изображение yaz.jpg не найдено, используется изображение по умолчанию');
+      };
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelector('.business-card').classList.add('animated');
+    });
+  </script>
+</body>
+
+</html>
